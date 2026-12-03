@@ -1,0 +1,38 @@
+---
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import '@/styles/global.css';
+const { title = 'Ideamos — Diseño web y marketing digital', description = 'Diseño web, ecommerce, SEO y marketing digital para atraer más clientes y vender más.', path = '' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const canonical = Astro.site ? new URL(`${base}${path}`.replace(/\/{2,}/g, '/'), Astro.site) : Astro.url;
+---
+<!doctype html>
+<html lang="es" data-base={base}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f2ede3" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Ideamos" />
+    <meta property="og:image" content={new URL(`${base}/og-image.jpg`, Astro.site ?? Astro.url)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>{title}</title>
+    <script is:inline>document.documentElement.classList.add('has-js')</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <Header currentPath={path} />
+    <main id="contenido"><slot /></main>
+    <Footer />
+    <a class="wa-float" href="https://wa.me/5491168758285?text=Hola%20Ideamos%2C%20quiero%20conversar%20sobre%20un%20proyecto" target="_blank" rel="noopener" aria-label="Escribir a Ideamos por WhatsApp">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5a11.8 11.8 0 0 0-18.6 14.2L.4 23.5l6-1.6a11.8 11.8 0 0 0 5.6 1.4h.1A11.8 11.8 0 0 0 20.5 3.5Zm-8.4 17.8h-.1a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.6 1 1-3.5-.2-.4a9.8 9.8 0 1 1 8.3 4.5Zm5.4-7.3c-.3-.1-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.9-1.7.1-.2.1-.4 0-.6l-.9-2.2c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.9 5.2 2.2.9 3 .9 4.1.8 1.3-.2 1.8-1.4 2-2 .2-.5.2-1 .1-1.1-.1-.2-.3-.2-.6-.4Z"/></svg>
+    </a>
+    <script is:inline src={`${base}/scripts/site.js`}></script>
+  </body>
+</html>

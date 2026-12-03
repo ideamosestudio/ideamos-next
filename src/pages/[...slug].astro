@@ -1,0 +1,65 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProjectFrame from '@/components/ProjectFrame.astro';
+import ContactForm from '@/components/ContactForm.astro';
+import { pages } from '@/data/pages';
+import { articles, archiveProjects, featuredProjects, projects, testimonials } from '@/data/site';
+
+export function getStaticPaths() {
+  return pages.map((page) => ({ params: { slug: page.slug }, props: { page } }));
+}
+const { page } = Astro.props;
+const service = page.service!;
+const article = page.article!;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const title = `${page.title} — Ideamos`;
+const relatedArticles = page.slug === 'blog/diseno-web-profesional' ? articles.filter(a => a.category === 'Diseño web profesional') : page.slug === 'blog/tiendas-online' ? articles.filter(a => a.category === 'Tiendas online') : articles;
+---
+<BaseLayout path={`/${page.slug}/`} title={title} description={page.intro}>
+  <section class:list={['page-hero', `page-hero--${page.kind}`]} data-enter>
+    <div class="page-hero__copy">
+      <h1>{page.title}</h1>
+      <p>{page.intro}</p>
+      {page.kind === 'service' && <a class="button button--orange" href={`${base}/contacto/`}>Hablemos de tu proyecto <span>↗</span></a>}
+    </div>
+    <div class="page-hero__proof" data-enter-media>
+      {page.kind === 'service' ? <ProjectFrame project={featuredProjects[service.slug === 'tiendas-online' ? 1 : service.slug === 'marketing-digital' ? 0 : service.slug === 'posicionamiento-web' ? 2 : 3]} priority /> : page.kind === 'contact' ? <p><span>BUENOS AIRES</span><strong>Trabajamos con empresas de Argentina y del mundo.</strong></p> : page.kind === 'article' ? <p><span>{article.category}</span><strong>Una guía de Ideamos para tomar mejores decisiones digitales.</strong></p> : <ProjectFrame project={featuredProjects[2]} priority />}
+    </div>
+  </section>
+
+  {page.kind === 'service' && <>
+    <section class="service-proposition">
+      <h2>Una herramienta comercial,<br /><em>no una pieza decorativa.</em></h2>
+      <p>{service.description} Cada decisión —desde la jerarquía hasta la velocidad— tiene que ayudar a entender, confiar y avanzar.</p>
+    </section>
+    <section class="deliverables" aria-labelledby="deliverables-title">
+      <h2 id="deliverables-title">Qué ponemos<br />en <em>juego.</em></h2>
+      <ol>{service.deliverables.map((item, i) => <li><span>0{i + 1}</span><strong>{item}</strong><p>{['Para encontrar el foco antes de diseñar.', 'Para que cada pantalla tenga una razón.', 'Para funcionar rápido en cualquier dispositivo.', 'Para que el equipo pueda avanzar con autonomía.'][i]}</p></li>)}</ol>
+    </section>
+    <section class="service-proof"><ProjectFrame project={featuredProjects[0]} /><blockquote>“{testimonials[0].quote}”<footer>{testimonials[0].name} · {testimonials[0].role}</footer></blockquote></section>
+    <section class="faq"><h2>Preguntas<br /><em>honestas.</em></h2><div><article><h3>¿Cuánto tarda un proyecto?</h3><p>Depende del alcance y de la disponibilidad de contenidos. Después de una primera conversación proponemos etapas y tiempos concretos.</p></article><article><h3>¿Trabajan con sitios existentes?</h3><p>Sí. Podemos rediseñar, reordenar o reconstruir según el estado técnico y comercial del proyecto.</p></article><article><h3>¿Qué pasa después de publicar?</h3><p>Capacitamos al equipo y podemos acompañar con mejora, contenidos, SEO y campañas.</p></article></div></section>
+  </>}
+
+  {page.kind === 'portfolio' && <section class="portfolio-catalog" aria-label="Portfolio de Ideamos">{projects.map((project, i) => <ProjectFrame project={project} class={`catalog-project catalog-project--${i % 5}`} />)}<div class="archive-list"><h2>También hicimos</h2><p>{archiveProjects.map((name) => <span>{name}</span>)}</p></div></section>}
+
+  {page.kind === 'cases' && <section class="case-list">{[
+    {p: featuredProjects[0], quote: testimonials[0], title: 'De presencia digital a movimiento comercial'},
+    {p: featuredProjects[3], quote: testimonials[1], title: 'Una marca de diseño con una experiencia a su altura'},
+    {p: featuredProjects[4], quote: testimonials[2], title: 'Claridad para potenciar una propuesta compleja'}
+  ].map((item, i) => <article><ProjectFrame project={item.p} /><div><span>Caso 0{i + 1}</span><h2>{item.title}</h2><p>{item.p.note}</p><blockquote>“{item.quote.quote}”<footer>{item.quote.name}</footer></blockquote></div></article>)}</section>}
+
+  {page.kind === 'testimonials' && <section class="testimonial-wall">{testimonials.map((item, i) => <blockquote class={`testimonial testimonial--${i}`}><img src={`${base}/assets/testimonials/${item.image}`} alt="" loading="lazy" /><p>“{item.quote}”</p><footer><strong>{item.name}</strong><span>{item.role}</span></footer></blockquote>)}</section>}
+
+  {page.kind === 'contact' && <section class="contact-layout"><div class="contact-aside"><h2>Una buena conversación puede ordenar mucho.</h2><p>Contanos qué estás buscando, qué ya existe y dónde sentís que el negocio está trabado.</p><a href="mailto:hola@ideamos.com.ar">hola@ideamos.com.ar</a><a href="https://wa.me/5491168758285" target="_blank" rel="noopener">+54 9 11 6875-8285</a></div><ContactForm /></section>}
+
+  {page.kind === 'blog' && <section class="article-index">{relatedArticles.map((article, i) => <a href={`${base}/${article.slug}/`}><span>{article.category} · 0{i + 1}</span><h2>{article.title}</h2><p>{article.excerpt}</p><i aria-hidden="true">↗</i></a>)}</section>}
+
+  {page.kind === 'article' && <article class="article-body">
+    <p class="article-lede">{article.excerpt}</p>
+    <h2>Empezar por la decisión, no por la herramienta</h2><p>Una buena solución digital nace de una pregunta concreta: ¿qué tiene que entender, sentir y hacer una persona cuando llega? La tecnología importa, pero funciona mejor cuando responde a ese recorrido y no cuando lo define.</p>
+    <h2>Claridad antes que cantidad</h2><p>Más información no siempre genera más confianza. Ordenar la propuesta, anticipar las dudas y dejar una acción evidente suele tener más impacto que sumar recursos sin jerarquía.</p>
+    <blockquote>Un sitio no termina cuando se publica. Empieza a demostrar su valor cuando las personas reales lo usan.</blockquote>
+    <h2>Medir para aprender</h2><p>Velocidad, búsquedas, comportamiento y consultas forman una misma conversación. Mirar esas señales permite mejorar con criterio, sostener lo que funciona y corregir lo que frena.</p>
+    <div class="article-cta"><h2>¿Querés aplicar esto a tu negocio?</h2><a class="button button--orange" href={`${base}/contacto/`}>Conversemos <span>↗</span></a></div>
+  </article>}
+</BaseLayout>

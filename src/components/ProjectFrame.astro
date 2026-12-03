@@ -1,0 +1,8 @@
+---
+const { project, class: className = '', priority = false } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<a class={`project-frame m-zoom ${className}`} href={`${base}/portfolio/`} aria-label={`Ver proyecto ${project.name}`}>
+  <div class="project-frame__image"><img src={`${base}/assets/work/${project.image}`} alt={`Sitio web de ${project.name}`} loading={priority ? 'eager' : 'lazy'} decoding="async" /></div>
+  <div class="project-frame__caption"><strong>{project.name}</strong><span>{project.type}</span><i aria-hidden="true">↗</i></div>
+</a>

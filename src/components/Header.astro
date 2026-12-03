@@ -1,0 +1,19 @@
+---
+const { currentPath = '' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const nav = [
+  { href: '/portfolio/', label: 'Trabajo' },
+  { href: '/diseno-web-autoadministrable/', label: 'Servicios' },
+  { href: '/testimonios/', label: 'Agencia' },
+  { href: '/contacto/', label: 'Contacto' }
+];
+---
+<header class="site-header" data-header>
+  <a href={`${base}/`} class="brand" aria-label="Ideamos, inicio"><span>IDEAMOS</span><sup>®</sup></a>
+  <span class="brand-meta">AGENCIA DIGITAL<br />BUENOS AIRES</span>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span>Menú</span><i></i><i></i></button>
+  <nav id="site-nav" class="site-nav" aria-label="Navegación principal">
+    {nav.map((item) => <a href={`${base}${item.href}`} aria-current={currentPath.startsWith(item.href.replace(/\/$/, '')) ? 'page' : undefined}>{item.label}</a>)}
+    <a class="nav-cta" href={`${base}/contacto/`}>Tu proyecto <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>

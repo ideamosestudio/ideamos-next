@@ -1,0 +1,23 @@
+---
+import { contact } from '@/data/site';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<footer class="site-footer">
+  <div class="footer-pitch">
+    <p class="footer-brand">IDEAMOS / BUENOS AIRES</p>
+    <h2>Tu próximo cliente<br />puede <em>empezar acá.</em></h2>
+    <div class="footer-actions">
+      <a class="button button--orange" href={`${base}/contacto/`}>Contanos tu proyecto <span>↗</span></a>
+      <a class="contact-line" href={`mailto:${contact.email}`}>{contact.email}</a>
+      <a class="contact-line" href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noopener">{contact.phone}</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© {new Date().getFullYear()} Ideamos. Diseño, tecnología y estrategia.</p>
+    <nav aria-label="Redes sociales">
+      <a href={contact.instagram} target="_blank" rel="noopener">Instagram</a>
+      <a href={contact.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+      <a href={contact.facebook} target="_blank" rel="noopener">Facebook</a>
+    </nav>
+  </div>
+</footer>
